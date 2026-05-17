@@ -1,5 +1,4 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { PokemonService } from '../../services/pokemon.service';
@@ -13,47 +12,47 @@ interface TypePokemonEntry {
 @Component({
   selector: 'app-tipos',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [FormsModule],
   templateUrl: './tipos.html',
   styleUrl: './tipos.css'
 })
 export class TiposComponent implements OnInit {
-  types: TypeResult[] = [];
-  selectedType = '';
-  pokemonByType: TypePokemonEntry[] = [];
-  loadingTypes = true;
-  loadingPokemons = false;
+  types = signal<TypeResult[]>([]);
+  selectedType = signal('');
+  pokemonByType = signal<TypePokemonEntry[]>([]);
+  loadingTypes = signal(true);
+  loadingPokemons = signal(false);
 
   constructor(private pokemonService: PokemonService, private router: Router) {}
 
   ngOnInit(): void {
     this.pokemonService.getTypes().subscribe({
       next: (data) => {
-        this.types = data.results;
-        this.loadingTypes = false;
+        this.types.set(data.results);
+        this.loadingTypes.set(false);
       },
-      error: () => { this.loadingTypes = false; }
+      error: () => this.loadingTypes.set(false)
     });
   }
 
-  onTypeChange(): void {
-    if (!this.selectedType) {
-      this.pokemonByType = [];
+  onTypeChange(value: string): void {
+    this.selectedType.set(value);
+    if (!value) {
+      this.pokemonByType.set([]);
       return;
     }
-    this.loadingPokemons = true;
-    this.pokemonByType = [];
-    this.pokemonService.getPokemonsByType(this.selectedType).subscribe({
+    this.loadingPokemons.set(true);
+    this.pokemonByType.set([]);
+    this.pokemonService.getPokemonsByType(value).subscribe({
       next: (data) => {
-        this.pokemonByType = data.pokemon
-          .slice(0, 50)
-          .map(entry => ({
-            name: entry.pokemon.name,
-            id: this.extractId(entry.pokemon.url)
-          }));
-        this.loadingPokemons = false;
+        const entries = data.pokemon.slice(0, 50).map(entry => ({
+          name: entry.pokemon.name,
+          id: this.extractId(entry.pokemon.url)
+        }));
+        this.pokemonByType.set(entries);
+        this.loadingPokemons.set(false);
       },
-      error: () => { this.loadingPokemons = false; }
+      error: () => this.loadingPokemons.set(false)
     });
   }
 

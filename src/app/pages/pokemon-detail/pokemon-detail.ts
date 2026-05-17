@@ -1,5 +1,4 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { PokemonService } from '../../services/pokemon.service';
 import { FavoritosService } from '../../services/favoritos.service';
@@ -8,14 +7,14 @@ import { PokemonInterface } from '../../interfaces/pokemon.interface';
 @Component({
   selector: 'app-pokemon-detail',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './pokemon-detail.html',
   styleUrl: './pokemon-detail.css'
 })
 export class PokemonDetailComponent implements OnInit {
-  pokemon: PokemonInterface | null = null;
-  loading = true;
-  isFav = false;
+  pokemon = signal<PokemonInterface | null>(null);
+  loading = signal(true);
+  isFav = signal(false);
 
   constructor(
     private route: ActivatedRoute,
@@ -28,22 +27,24 @@ export class PokemonDetailComponent implements OnInit {
     const name = this.route.snapshot.paramMap.get('name') ?? '';
     this.pokemonService.getPokemonByName(name).subscribe({
       next: async (data) => {
-        this.pokemon = data;
-        this.loading = false;
-        this.isFav = await this.favoritosService.isFavorite(data.name);
+        this.pokemon.set(data);
+        this.loading.set(false);
+        const fav = await this.favoritosService.isFavorite(data.name);
+        this.isFav.set(fav);
       },
-      error: () => { this.loading = false; }
+      error: () => this.loading.set(false)
     });
   }
 
   async toggleFavorite(): Promise<void> {
-    if (!this.pokemon) return;
-    if (this.isFav) {
-      await this.favoritosService.removeFavorite(this.pokemon.name);
-      this.isFav = false;
+    const p = this.pokemon();
+    if (!p) return;
+    if (this.isFav()) {
+      await this.favoritosService.removeFavorite(p.name);
+      this.isFav.set(false);
     } else {
-      await this.favoritosService.addFavorite(this.pokemon);
-      this.isFav = true;
+      await this.favoritosService.addFavorite(p);
+      this.isFav.set(true);
     }
   }
 
@@ -52,15 +53,15 @@ export class PokemonDetailComponent implements OnInit {
   }
 
   getOfficialArtwork(): string {
-    return this.pokemon?.sprites?.other?.['official-artwork']?.front_default ?? '';
+    return this.pokemon()?.sprites?.other?.['official-artwork']?.front_default ?? '';
   }
 
   getHeightM(): string {
-    return ((this.pokemon?.height ?? 0) / 10).toFixed(1);
+    return ((this.pokemon()?.height ?? 0) / 10).toFixed(1);
   }
 
   getWeightKg(): string {
-    return ((this.pokemon?.weight ?? 0) / 10).toFixed(1);
+    return ((this.pokemon()?.weight ?? 0) / 10).toFixed(1);
   }
 
   getStatPercent(value: number): number {

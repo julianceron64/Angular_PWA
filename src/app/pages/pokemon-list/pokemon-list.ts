@@ -1,5 +1,4 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit, signal, computed } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { PokemonService } from '../../services/pokemon.service';
@@ -8,32 +7,35 @@ import { PokemonListResult } from '../../interfaces/pokemon-list.interface';
 @Component({
   selector: 'app-pokemon-list',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [FormsModule],
   templateUrl: './pokemon-list.html',
   styleUrl: './pokemon-list.css'
 })
 export class PokemonListComponent implements OnInit {
-  allPokemons: PokemonListResult[] = [];
-  filteredPokemons: PokemonListResult[] = [];
-  searchTerm = '';
-  loading = true;
+  private allPokemons = signal<PokemonListResult[]>([]);
+  searchTerm = signal('');
+  loading = signal(true);
+
+  filteredPokemons = computed(() => {
+    const term = this.searchTerm().toLowerCase().trim();
+    if (!term) return this.allPokemons();
+    return this.allPokemons().filter(p => p.name.includes(term));
+  });
 
   constructor(private pokemonService: PokemonService, private router: Router) {}
 
   ngOnInit(): void {
     this.pokemonService.getPokemons().subscribe({
       next: (data) => {
-        this.allPokemons = data.results;
-        this.filteredPokemons = data.results;
-        this.loading = false;
+        this.allPokemons.set(data.results);
+        this.loading.set(false);
       },
-      error: () => { this.loading = false; }
+      error: () => this.loading.set(false)
     });
   }
 
-  onSearch(): void {
-    const term = this.searchTerm.toLowerCase().trim();
-    this.filteredPokemons = this.allPokemons.filter(p => p.name.includes(term));
+  onSearch(value: string): void {
+    this.searchTerm.set(value);
   }
 
   getPokemonId(url: string): number {

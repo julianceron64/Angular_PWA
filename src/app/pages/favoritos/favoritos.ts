@@ -1,19 +1,19 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { Router, RouterLink } from '@angular/router';
+import { Component, OnInit, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { FavoritosService } from '../../services/favoritos.service';
 import { PokemonInterface } from '../../interfaces/pokemon.interface';
 
 @Component({
   selector: 'app-favoritos',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [RouterLink],
   templateUrl: './favoritos.html',
   styleUrl: './favoritos.css'
 })
 export class FavoritosComponent implements OnInit {
-  favorites: PokemonInterface[] = [];
-  loading = true;
+  favorites = signal<PokemonInterface[]>([]);
+  loading = signal(true);
 
   constructor(private favoritosService: FavoritosService, private router: Router) {}
 
@@ -22,13 +22,14 @@ export class FavoritosComponent implements OnInit {
   }
 
   async loadFavorites(): Promise<void> {
-    this.favorites = await this.favoritosService.getFavorites();
-    this.loading = false;
+    const favs = await this.favoritosService.getFavorites();
+    this.favorites.set(favs);
+    this.loading.set(false);
   }
 
   async removeFavorite(name: string): Promise<void> {
     await this.favoritosService.removeFavorite(name);
-    this.favorites = this.favorites.filter(p => p.name !== name);
+    this.favorites.update(list => list.filter(p => p.name !== name));
   }
 
   goToDetail(name: string): void {

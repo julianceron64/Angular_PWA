@@ -5,43 +5,43 @@
         type="text"
         class="form-control form-control-lg search-input"
         placeholder="Buscar Pokémon..."
-        [(ngModel)]="searchTerm"
-        (ngModelChange)="onSearch()"
+        [value]="searchTerm()"
+        (input)="onSearch($any($event.target).value)"
       />
     </div>
   </div>
 
-  <div *ngIf="loading" class="text-center py-5">
-    <div class="spinner-border text-danger" role="status">
-      <span class="visually-hidden">Cargando...</span>
-    </div>
-    <p class="mt-2 text-muted">Cargando Pokédex...</p>
-  </div>
-
-  <div *ngIf="!loading" class="pokemon-grid">
-    <div
-      *ngFor="let pokemon of filteredPokemons"
-      class="pokemon-card animate__animated animate__fadeIn"
-      (click)="goToDetail(pokemon.name)"
-    >
-      <div class="card h-100 border-0 shadow-sm">
-        <div class="card-img-wrapper">
-          <img
-            [src]="getArtworkUrl(pokemon.url)"
-            [alt]="pokemon.name"
-            class="card-img-top pokemon-img"
-            loading="lazy"
-          />
-        </div>
-        <div class="card-body text-center pb-3">
-          <p class="pokemon-number text-muted small mb-1">{{ formatId(pokemon.url) }}</p>
-          <h6 class="card-title fw-bold mb-0">{{ capitalize(pokemon.name) }}</h6>
-        </div>
+  @if (loading()) {
+    <div class="text-center py-5">
+      <div class="spinner-border text-danger" role="status">
+        <span class="visually-hidden">Cargando...</span>
       </div>
+      <p class="mt-2 text-muted">Cargando Pokédex...</p>
     </div>
-  </div>
-
-  <div *ngIf="!loading && filteredPokemons.length === 0" class="text-center py-5">
-    <p class="text-muted">No se encontraron Pokémon con ese nombre.</p>
-  </div>
+  } @else {
+    <div class="pokemon-grid">
+      @for (pokemon of filteredPokemons(); track pokemon.name) {
+        <div class="pokemon-card animate__animated animate__fadeIn" (click)="goToDetail(pokemon.name)">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-img-wrapper">
+              <img
+                [src]="getArtworkUrl(pokemon.url)"
+                [alt]="pokemon.name"
+                class="card-img-top pokemon-img"
+                loading="lazy"
+              />
+            </div>
+            <div class="card-body text-center pb-3">
+              <p class="pokemon-number text-muted small mb-1">{{ formatId(pokemon.url) }}</p>
+              <h6 class="card-title fw-bold mb-0">{{ capitalize(pokemon.name) }}</h6>
+            </div>
+          </div>
+        </div>
+      } @empty {
+        <div class="col-12 text-center py-5">
+          <p class="text-muted">No se encontraron Pokémon con ese nombre.</p>
+        </div>
+      }
+    </div>
+  }
 </div>

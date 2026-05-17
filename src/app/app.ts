@@ -1,21 +1,20 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, signal } from '@angular/core';
 import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
-import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, CommonModule],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App implements OnInit, OnDestroy {
-  isOffline = false;
+  isOffline = signal(false);
 
-  private onlineHandler = () => { this.isOffline = false; };
-  private offlineHandler = () => { this.isOffline = true; };
+  private onlineHandler = () => this.isOffline.set(false);
+  private offlineHandler = () => this.isOffline.set(true);
 
   ngOnInit(): void {
-    this.isOffline = !navigator.onLine;
+    this.isOffline.set(!navigator.onLine);
     window.addEventListener('online', this.onlineHandler);
     window.addEventListener('offline', this.offlineHandler);
   }
