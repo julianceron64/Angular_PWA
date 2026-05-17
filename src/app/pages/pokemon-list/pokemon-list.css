@@ -1,0 +1,66 @@
+.search-input {
+  border-radius: 30px;
+  border: 2px solid #ef5350;
+  padding: 12px 20px;
+  font-size: 1rem;
+}
+
+.search-input:focus {
+  border-color: #ef5350;
+  box-shadow: 0 0 0 0.25rem rgba(239, 83, 80, 0.25);
+}
+
+.pokemon-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.2rem;
+}
+
+@media (max-width: 992px) {
+  .pokemon-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .pokemon-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pokemon-card {
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.pokemon-card:hover .card {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15) !important;
+}
+
+.card-img-wrapper {
+  background: linear-gradient(135deg, #f5f5f5, #e8e8e8);
+  border-radius: 12px 12px 0 0;
+  padding: 16px;
+}
+
+.pokemon-img {
+  width: 100%;
+  height: 160px;
+  object-fit: contain;
+  transition: transform 0.3s;
+}
+
+.pokemon-card:hover .pokemon-img {
+  transform: scale(1.08);
+}
+
+.pokemon-number {
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.card {
+  border-radius: 12px;
+  overflow: hidden;
+}

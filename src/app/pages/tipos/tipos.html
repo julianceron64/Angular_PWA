@@ -1,0 +1,65 @@
+<div class="container py-4">
+  <h2 class="fw-bold mb-4">Pokémon por Tipo</h2>
+
+  <div *ngIf="loadingTypes" class="text-center py-4">
+    <div class="spinner-border text-danger" role="status"></div>
+  </div>
+
+  <div *ngIf="!loadingTypes" class="row mb-4">
+    <div class="col-12 col-md-4">
+      <select
+        class="form-select form-select-lg"
+        [(ngModel)]="selectedType"
+        (ngModelChange)="onTypeChange()"
+      >
+        <option value="">-- Selecciona un tipo --</option>
+        <option *ngFor="let type of types" [value]="type.name">
+          {{ capitalize(type.name) }}
+        </option>
+      </select>
+    </div>
+    <div *ngIf="selectedType" class="col-12 col-md-8 d-flex align-items-center mt-3 mt-md-0">
+      <span class="badge fs-6 badge-type-{{ selectedType }} me-2">{{ capitalize(selectedType) }}</span>
+      <span class="text-muted" *ngIf="!loadingPokemons">
+        {{ pokemonByType.length }} Pokémon (mostrando hasta 50)
+      </span>
+    </div>
+  </div>
+
+  <div *ngIf="loadingPokemons" class="text-center py-4">
+    <div class="spinner-border text-danger" role="status">
+      <span class="visually-hidden">Cargando...</span>
+    </div>
+    <p class="mt-2 text-muted">Cargando Pokémon del tipo {{ capitalize(selectedType) }}...</p>
+  </div>
+
+  <div *ngIf="!loadingPokemons && pokemonByType.length > 0" class="animate__animated animate__fadeIn">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead class="table-dark">
+          <tr>
+            <th>#</th>
+            <th>Nombre</th>
+            <th>Detalle</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of pokemonByType; let i = index">
+            <td class="text-muted fw-semibold">{{ formatId(p.id) }}</td>
+            <td class="fw-semibold">{{ capitalize(p.name) }}</td>
+            <td>
+              <button
+                class="btn btn-sm btn-outline-danger"
+                (click)="goToDetail(p.name)"
+              >Ver detalle →</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div *ngIf="!loadingPokemons && !selectedType" class="text-center py-5 text-muted">
+    <p>Selecciona un tipo para ver los Pokémon.</p>
+  </div>
+</div>

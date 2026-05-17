@@ -1,0 +1,55 @@
+/* Variables de colores por tipo */
+:root {
+  --type-fire: #F08030;
+  --type-water: #6890F0;
+  --type-grass: #78C850;
+  --type-electric: #F8D030;
+  --type-psychic: #F85888;
+  --type-ice: #98D8D8;
+  --type-dragon: #7038F8;
+  --type-dark: #705848;
+  --type-normal: #A8A878;
+  --type-fighting: #C03028;
+  --type-poison: #A040A0;
+  --type-ground: #E0C068;
+  --type-flying: #A890F0;
+  --type-bug: #A8B820;
+  --type-rock: #B8A038;
+  --type-ghost: #705898;
+  --type-steel: #B8B8D0;
+  --type-fairy: #EE99AC;
+}
+
+/* Badges de tipo */
+.badge-type-fire     { background-color: var(--type-fire);     color: white; }
+.badge-type-water    { background-color: var(--type-water);    color: white; }
+.badge-type-grass    { background-color: var(--type-grass);    color: white; }
+.badge-type-electric { background-color: var(--type-electric); color: #333; }
+.badge-type-psychic  { background-color: var(--type-psychic);  color: white; }
+.badge-type-ice      { background-color: var(--type-ice);      color: #333; }
+.badge-type-dragon   { background-color: var(--type-dragon);   color: white; }
+.badge-type-dark     { background-color: var(--type-dark);     color: white; }
+.badge-type-normal   { background-color: var(--type-normal);   color: white; }
+.badge-type-fighting { background-color: var(--type-fighting); color: white; }
+.badge-type-poison   { background-color: var(--type-poison);   color: white; }
+.badge-type-ground   { background-color: var(--type-ground);   color: #333; }
+.badge-type-flying   { background-color: var(--type-flying);   color: white; }
+.badge-type-bug      { background-color: var(--type-bug);      color: white; }
+.badge-type-rock     { background-color: var(--type-rock);     color: white; }
+.badge-type-ghost    { background-color: var(--type-ghost);    color: white; }
+.badge-type-steel    { background-color: var(--type-steel);    color: #333; }
+.badge-type-fairy    { background-color: var(--type-fairy);    color: white; }
+.badge-type-unknown  { background-color: #68A090;              color: white; }
+.badge-type-shadow   { background-color: #604E82;              color: white; }
+
+/* Layout principal */
+.main-content {
+  margin-top: 70px;
+  min-height: calc(100vh - 70px);
+}
+
+/* Navbar activo */
+.navbar-nav .nav-link.active {
+  font-weight: 700;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.8);
+}

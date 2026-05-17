@@ -1,0 +1,52 @@
+<div class="container py-4">
+  <div class="d-flex align-items-center mb-4">
+    <h2 class="fw-bold mb-0">Mis Favoritos</h2>
+    <span *ngIf="!loading" class="badge bg-danger ms-3 fs-6">{{ favorites.length }}</span>
+  </div>
+
+  <div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border text-danger" role="status">
+      <span class="visually-hidden">Cargando...</span>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && favorites.length === 0" class="text-center py-5 empty-state">
+    <div class="empty-icon mb-3">⭐</div>
+    <h5 class="text-muted">No tienes Pokémon favoritos aún. ¡Explora la Pokédex!</h5>
+    <a routerLink="/pokemon" class="btn btn-danger mt-3">Explorar Pokédex</a>
+  </div>
+
+  <div *ngIf="!loading && favorites.length > 0" class="fav-grid">
+    <div
+      *ngFor="let pokemon of favorites"
+      class="fav-card animate__animated animate__fadeIn"
+    >
+      <div class="card h-100 border-0 shadow-sm">
+        <div class="card-img-wrapper" (click)="goToDetail(pokemon.name)" style="cursor:pointer">
+          <img
+            [src]="getOfficialArtwork(pokemon)"
+            [alt]="pokemon.name"
+            class="fav-img"
+            loading="lazy"
+          />
+        </div>
+        <div class="card-body text-center">
+          <p class="text-muted small mb-1">{{ formatId(pokemon.id) }}</p>
+          <h6 class="fw-bold mb-2">{{ capitalize(pokemon.name) }}</h6>
+          <div class="mb-2">
+            <span
+              *ngFor="let t of pokemon.types"
+              class="badge me-1 badge-type-{{ t.type.name }}"
+            >{{ capitalize(t.type.name) }}</span>
+          </div>
+          <button
+            class="btn btn-sm btn-outline-danger w-100 mt-1"
+            (click)="removeFavorite(pokemon.name)"
+          >
+            🗑 Eliminar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
