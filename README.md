@@ -1,59 +1,70 @@
-# PwaPokedex
+# PWA Pokedex
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.10.
+Aplicacion web progresiva construida con Angular para explorar Pokemon, ver detalles, consultar por tipos y guardar favoritos.
 
-## Development server
+## Requisitos
 
-To start a local development server, run:
+Antes de ejecutar el proyecto, asegurate de tener instalado:
 
-```bash
-ng serve
-```
+- Node.js
+- npm
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Puedes verificarlo con:
 
 ```bash
-ng generate component component-name
+node -v
+npm -v
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Como ejecutar el proyecto
+
+Si descargaste este proyecto desde GitHub, la carpeta `node_modules` no viene incluida. Debes instalar las dependencias antes de iniciar la aplicacion.
+
+1. Clona el repositorio:
 
 ```bash
-ng generate --help
+git clone <URL_DEL_REPOSITORIO>
 ```
 
-## Building
-
-To build the project run:
+2. Entra a la carpeta del proyecto:
 
 ```bash
-ng build
+cd pwa-pokedex
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+3. Instala las dependencias:
 
 ```bash
-ng test
+npm install
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+4. Inicia el servidor de desarrollo:
 
 ```bash
-ng e2e
+npm start
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+5. Abre el navegador en:
 
-## Additional Resources
+```text
+http://localhost:4200/
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Otros comandos utiles
+
+Compilar el proyecto:
+
+```bash
+npm run build
+```
+
+Ejecutar las pruebas:
+
+```bash
+npm test
+```
+
+## Notas
+
+- Si `npm install` falla, revisa que tu version de Node.js sea reciente y compatible con Angular 21.
+- Cada vez que otra persona descargue el proyecto desde GitHub, tambien debe ejecutar `npm install` antes de usarlo.
